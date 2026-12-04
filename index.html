@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Little Habits</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky1:#0b1626; --sky2:#13283a; --sky3:#1a3a35;
+  --paper:#fffcf6; --paper2:#f7f0e3; --ink:#2b2622; --muted:#7d7166; --line:#ebe1d0;
+  --red:#a8323a; --red-soft:#f6e1df; --green:#2e6a4f; --green-soft:#e1eee6; --gold:#c9a24a; --gold-soft:#f5ecd3;
+  --radius:18px; --shadow:0 12px 32px rgba(3,10,20,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink);
+  background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 45%,var(--sky3) 100%) fixed;
+  background-color:var(--sky1); min-height:100vh; line-height:1.45;
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ---------- scenery ---------- */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.ground{position:fixed;left:0;right:0;bottom:0;height:150px;z-index:0;pointer-events:none}
+.ground svg{width:100%;height:100%;display:block}
+.sky{position:relative;z-index:1;height:230px;overflow:hidden}
+.moon{position:absolute;right:9%;top:26px;width:118px;height:118px;border-radius:50%;
+  background:radial-gradient(circle at 38% 38%,#fffbea,#f3e6bf 62%,#e3d09c);
+  box-shadow:0 0 70px 14px rgba(255,238,196,.22)}
+.moon::after{content:"";position:absolute;width:18px;height:14px;border-radius:50%;background:rgba(200,180,130,.25);top:62px;left:30px;box-shadow:34px -22px 0 -3px rgba(200,180,130,.2),46px 18px 0 -5px rgba(200,180,130,.18)}
+.sleigh{position:absolute;top:58px;left:0;width:300px;color:#0c1626;
+  filter:drop-shadow(0 0 1.5px rgba(255,236,190,.45));
+  animation:fly 42s linear infinite;transform:translateX(-340px)}
+.sleigh .nose{fill:#e2473c;filter:drop-shadow(0 0 3px #ff6a55)}
+@keyframes fly{
+  0%{transform:translate(-340px,30px) rotate(-4deg)}
+  45%{transform:translate(calc(100vw + 40px),-30px) rotate(-4deg)}
+  100%{transform:translate(calc(100vw + 40px),-30px) rotate(-4deg)}
+}
+.stars span{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.6;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.brand{position:absolute;left:max(16px,calc((100vw - 1120px)/2 + 16px));bottom:34px;color:#fdf6e6}
+.brand h1{font-family:"Mountains of Christmas",cursive;font-size:clamp(2.2rem,6vw,3.4rem);margin:0;line-height:1;letter-spacing:.5px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.brand p{margin:.4rem 0 0;color:#d9cfbd;font-weight:600}
+
+@media (prefers-reduced-motion: reduce){
+  .sleigh{animation:none;transform:translate(calc(100vw - 520px),20px) rotate(-4deg)}
+  .stars span{animation:none}
+}
+
+/* ---------- layout ---------- */
+main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 16px 170px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-6px 0 18px}
+.toolbar .spacer{flex:1}
+.btn{border:1px solid transparent;border-radius:999px;padding:.55rem 1rem;font-weight:700;background:var(--paper);color:var(--ink);display:inline-flex;gap:.4rem;align-items:center;transition:transform .12s, background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.red{background:var(--red);color:#fff}
+.btn.green{background:var(--green);color:#fff}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.sky{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#f5ecd9}
+.btn.small{padding:.35rem .75rem;font-size:.9rem}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.pill{border-radius:999px;padding:.5rem .95rem;font-weight:700;border:1px dashed rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#f2e6cf}
+.pill.on{border-style:solid;border-color:rgba(201,162,74,.6);background:rgba(201,162,74,.16);color:#f6e7c2}
+
+.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+.card{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 18px 20px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  background:repeating-linear-gradient(135deg,var(--red) 0 10px,#fff 10px 20px,var(--green) 20px 30px,#fff 30px 40px);opacity:.75}
+.card h2{margin:4px 0 2px;font-size:1.15rem;display:flex;align-items:center;gap:.45rem}
+.card .sub{color:var(--muted);font-size:.92rem;margin:0 0 12px}
+
+/* today */
+.progress{height:8px;border-radius:99px;background:var(--paper2);overflow:hidden;margin:6px 0 14px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#4c8f6e);border-radius:99px;transition:width .4s}
+.tlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.trow{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:background .2s}
+.trow.is-done{background:var(--green-soft);border-color:#cfe2d6}
+.check{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #d8ccb8;background:#fff;color:transparent;font-weight:800;font-size:1rem;display:grid;place-items:center;transition:all .2s}
+.check:hover{border-color:var(--green)}
+.trow.is-done .check{background:var(--green);border-color:var(--green);color:#fff}
+.tinfo{min-width:0;flex:1}
+.tname{border:0;background:none;padding:0;font-weight:700;text-align:left;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trow.is-done .tname{text-decoration:line-through;text-decoration-color:rgba(46,106,79,.45)}
+.tmeta{font-size:.82rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.cheer{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:var(--gold-soft);color:#6d5520;font-weight:600;font-size:.93rem;text-align:center}
+.countdown{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px;border-radius:14px;background:var(--red-soft);color:#7a2329}
+.countdown b{font-size:1.6rem;line-height:1;font-family:"Mountains of Christmas",cursive}
+
+/* board */
+.board-wrap{overflow-x:auto;margin:0 -6px;padding:0 6px 6px}
+table.board{border-collapse:separate;border-spacing:0;min-width:100%}
+.board th,.board td{padding:3px 1px;text-align:center}
+.board thead th{font-size:.72rem;color:var(--muted);font-weight:700;min-width:30px;vertical-align:bottom}
+.board thead .wd{display:block;opacity:.7}
+.board thead .dn{display:block;font-size:.82rem;color:var(--ink)}
+.board thead th.xmas .dn{color:var(--red)}
+.board .is-today{background:var(--gold-soft)}
+.board thead th.is-today{border-radius:10px 10px 0 0}
+.board tbody tr:last-child td.is-today{border-radius:0 0 10px 10px}
+.board .hcol{text-align:left;position:sticky;left:0;background:var(--paper);z-index:1;padding-right:10px;min-width:150px;max-width:210px}
+.hname{border:0;background:none;padding:4px 0;font-weight:700;text-align:left;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.hname:hover{color:var(--red)}
+.dot{width:24px;height:24px;border-radius:50%;border:1.5px solid #e2d7c4;background:#fff;font-size:.75rem;font-weight:800;color:#fff;padding:0;display:grid;place-items:center;margin:auto;transition:transform .12s}
+.dot:not(:disabled):hover{transform:scale(1.15);border-color:var(--green)}
+.dot.done{background:var(--green);border-color:var(--green)}
+.dot.missed{background:var(--paper2);border-color:var(--paper2)}
+.dot.future{border-style:dashed;background:transparent;cursor:default}
+.dot.off{visibility:hidden}
+.dot.today:not(.done){border-color:var(--gold);border-width:2px}
+.board td.pct{font-weight:800;color:var(--green);padding-left:8px;font-size:.85rem}
+.board th.pct{padding-left:8px}
+.empty{color:var(--muted);padding:18px !important}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .dot{width:14px;height:14px;margin:0;display:inline-block}
+
+/* ---------- dialogs ---------- */
+dialog{border:0;border-radius:20px;padding:0;width:min(470px,calc(100vw - 32px));max-height:calc(100vh - 32px);background:var(--paper);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(6,13,24,.62);backdrop-filter:blur(3px)}
+.dlg-head{padding:18px 20px 6px;display:flex;align-items:center;justify-content:space-between}
+.dlg-head h3{margin:0;font-size:1.2rem}
+.x{border:0;background:none;font-size:1.4rem;line-height:1;color:var(--muted);padding:4px 8px;border-radius:8px}
+.dlg-body{padding:6px 20px 18px}
+.dlg-foot{padding:12px 20px 18px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--line)}
+.dlg-foot .left{margin-right:auto}
+label.f{display:block;font-weight:700;font-size:.9rem;margin:12px 0 5px}
+.hint{font-weight:400;color:var(--muted);font-size:.82rem}
+input[type=text],input[type=url],input[type=time],input[type=date],select{width:100%;padding:.6rem .75rem;border:1px solid var(--line);border-radius:12px;background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:10px;width:36px;height:36px;font-size:1.1rem;padding:0}
+.chips button[aria-pressed=true]{border-color:var(--red);background:var(--red-soft)}
+.switch{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;margin:14px 0 4px}
+.switch input{width:18px;height:18px;accent-color:var(--green)}
+.inline{display:flex;gap:8px;align-items:center}
+.inline select{flex:1}
+.yt{aspect-ratio:16/9;width:100%;border-radius:12px;overflow:hidden;background:#000;margin-top:10px}
+.yt iframe{width:100%;height:100%;border:0;display:block}
+.slist{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:6px}
+.slist li{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.slist .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.slist .tag{font-size:.72rem;color:var(--muted);background:var(--paper2);padding:2px 8px;border-radius:99px}
+.ib{border:1px solid var(--line);background:#fff;border-radius:10px;width:34px;height:34px;display:grid;place-items:center;padding:0;flex:none}
+.ib.playing{background:var(--green);color:#fff;border-color:var(--green)}
+.tabs{display:flex;gap:6px;margin-top:6px}
+.tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:.45rem;font-weight:700;font-size:.85rem}
+.tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
+.section-title{font-weight:800;margin:16px 0 4px;font-size:.95rem}
+hr.soft{border:0;border-top:1px solid var(--line);margin:16px 0 4px}
+input[type=range]{width:100%;accent-color:var(--red)}
+
+/* alarm */
+#alarmDlg{text-align:center}
+.alarm-top{background:linear-gradient(180deg,#13283a,#1d3f38);color:#fdf3df;padding:26px 20px 20px}
+.alarm-top .big{font-size:3rem;line-height:1;animation:ring 1s ease-in-out infinite}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+.alarm-top h3{font-family:"Mountains of Christmas",cursive;font-size:2rem;margin:.4rem 0 0}
+.alarm-top p{margin:.2rem 0 0;color:#d8cdb6}
+#alarmName{font-size:1.25rem;font-weight:800;margin:16px 20px 0}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1b2d27;color:#fbf2df;padding:.7rem 1.1rem;border-radius:12px;box-shadow:var(--shadow);opacity:0;transition:all .25s;z-index:50;max-width:calc(100vw - 32px);text-align:center;font-weight:600}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:600px){
+  .sky{height:200px}
+  .moon{width:84px;height:84px;right:16px;top:20px}
+  .moon::after{display:none}
+  .sleigh{width:220px}
+  .brand{bottom:26px}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- snowy village, fixed to the bottom of the window -->
+<div class="ground" aria-hidden="true">
+  <svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice">
+    <path d="M0 80 Q150 40 320 72 T700 64 T1200 70 V150 H0Z" fill="#9fb3c4" opacity=".55"/>
+    <g fill="#1d4337">
+      <path d="M120 70 l14 -34 14 34z"/><path d="M146 72 l10 -24 10 24z"/>
+      <path d="M840 66 l16 -38 16 38z"/><path d="M872 68 l11 -26 11 26z"/><path d="M1040 70 l13 -30 13 30z"/>
+    </g>
+    <g>
+      <rect x="560" y="50" width="54" height="34" fill="#3a2a25"/>
+      <path d="M552 52 L587 26 L622 52Z" fill="#e9eef2"/>
+      <rect x="570" y="60" width="12" height="11" fill="#f6c862"/><rect x="592" y="60" width="12" height="11" fill="#f6c862"/>
+      <rect x="600" y="30" width="8" height="14" fill="#3a2a25"/>
+    </g>
+    <path d="M0 104 Q200 76 430 98 T860 94 T1200 100 V150 H0Z" fill="#dfe8ef"/>
+    <path d="M0 126 Q260 108 520 124 T1200 120 V150 H0Z" fill="#f4f8fb"/>
+  </svg>
+</div>
+
+<header class="sky">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+  <svg class="sleigh" viewBox="0 0 330 80" aria-hidden="true">
+    <defs>
+      <g id="deer" fill="currentColor">
+        <ellipse cx="18" cy="16" rx="11" ry="5"/>
+        <path d="M26 13 Q30 9 32 5 L37 5.5 L38.5 8 L34 9.3 Q32 13 29 17Z"/>
+        <path d="M33 6 L30.5 0 M31.6 3 L28.5 2 M34.5 5.5 L37.5 -0.5 M36.2 2.5 L39.5 1.8" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <path d="M11 19 L5 25 M14 20 L11.5 28 M23 20 L29 25.5 M26 19 L32 21.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M8 14 L3 11.5 L6 16.5Z"/>
+      </g>
+    </defs>
+    <path d="M118 46 L196 38 L238 30 L282 21" stroke="currentColor" stroke-width="1" fill="none" opacity=".8"/>
+    <use href="#deer" x="190" y="30"/>
+    <use href="#deer" x="234" y="21"/>
+    <use href="#deer" x="278" y="12"/>
+    <circle class="nose" cx="317" cy="20.5" r="2.2"/>
+    <g fill="currentColor">
+      <path d="M14 62 H120 Q134 62 136 50" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M38 56 v6 M100 56 v6" stroke="currentColor" stroke-width="2"/>
+      <path d="M24 34 H112 Q124 34 121 50 Q118 57 106 57 H36 Q24 57 24 44Z"/>
+      <path d="M24 34 Q14 30 18 22 Q24 18 26 26Z"/>
+      <circle cx="44" cy="28" r="12"/>
+      <ellipse cx="78" cy="30" rx="11" ry="10"/>
+      <circle cx="82" cy="16" r="6"/>
+      <path d="M75 13 L88 12 L97 4 L91 13Z"/>
+      <circle cx="97.5" cy="4" r="2.2"/>
+      <path d="M86 26 L104 40" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <div class="brand">
+    <h1>Merry Little Habits</h1>
+    <p id="subtitle">December</p>
+  </div>
+</header>
+
+<main>
+  <div class="toolbar">
+    <button class="btn red" id="addBtn">＋ Add habit</button>
+    <button class="btn sky" id="soundsBtn">🎵 Sounds &amp; alarms</button>
+    <span class="spacer"></span>
+    <button class="pill" id="alarmPill">🔕 Turn on reminders</button>
+  </div>
+
+  <div class="layout">
+    <section class="card" aria-labelledby="todayH">
+      <h2 id="todayH">🎁 Today</h2>
+      <p class="sub" id="todayDate"></p>
+      <div class="inline" style="justify-content:space-between;font-size:.88rem;color:var(--muted);font-weight:700">
+        <span id="todayCount"></span>
+      </div>
+      <div class="progress"><i id="todayBar"></i></div>
+      <ul class="tlist" id="todayList"></ul>
+      <p class="cheer" id="cheer" hidden></p>
+      <div class="countdown" id="countdown"></div>
+    </section>
+
+    <section class="card" aria-labelledby="boardH">
+      <h2 id="boardH">❄️ December board</h2>
+      <p class="sub">Tap a circle to mark a day done. Tap a habit's name to edit or remove it.</p>
+      <div class="board-wrap" id="board"></div>
+      <div class="legend">
+        <span><i class="dot done"></i>Done</span>
+        <span><i class="dot missed"></i>Missed</span>
+        <span><i class="dot future"></i>Coming up</span>
+        <span><i class="dot today"></i>Today</span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Habit editor -->
+<dialog id="habitDlg" aria-labelledby="habitTitle">
+  <form id="habitForm" method="dialog">
+    <div class="dlg-head"><h3 id="habitTitle">New habit</h3><button type="button" class="x" data-close aria-label="Close">×</button></div>
+    <div class="dlg-body">
+      <label class="f" for="hName">Habit</label>
+      <input type="text" id="hName" maxlength="60" placeholder="e.g. Walk 5,000 steps" required>
+
+      <label class="f">Icon</label>
+      <div class="chips" id="emojiChips"></div>
+
+      <div class="row2">
+        <div><label class="f" for="hStart">From</label><input type="date" id="hStart" required></div>
+        <div><label class="f" for="hEnd">Until</label><input type="date" id="hEnd" required></div>
+      </div>
+
+      <label class="switch"><input type="checkbox" id="hRemind"> Remind me every day</label>
+      <div id="remindBox">
+        <label class="f" for="hTime">At</label>
+        <input type="time" id="hTime" value="09:00">
+        <label class="f" for="hSound">Alarm sound <span class="hint">· add your own under “Sounds &amp; alarms”</span></label>
+        <div class="inline">
+          <select id="hSound"></select>
+          <button type="button" class="ib" id="hPreview" aria-label="Preview sound">▶</button>
+        </div>
+        <div class="yt" id="editorYT" hidden></div>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn ghost small left" id="hDelete" style="color:var(--red)">Remove habit</button>
+      <button type="button" class="btn ghost small" data-close>Cancel</button>
+      <button type="submit" class="btn green small">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Sounds -->
+<dialog id="soundsDlg" aria-labelledby="soundsTitle">
+  <div class="dlg-head"><h3 id="soundsTitle">🎵 Sounds &amp; alarms</h3><button type="button" class="x" data-close aria-label="Close">×</button></div>
+  <div class="dlg-body">
+    <label class="f" for="vol">Alarm volume</label>
+    <input type="range" id="vol" min="0.05" max="1" step="0.05">
+
+    <div class="section-title">Christmas sounds</div>
+    <ul class="slist" id="builtinList"></ul>
+
+    <div class="section-title">Your sounds</div>
+    <ul class="slist" id="customList"></ul>
+
+    <hr class="soft">
+    <div class="section-title">Add a sound</div>
+    <form id="addSoundForm">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="youtube" aria-selected="true">YouTube link</button>
+        <button type="button" role="tab" data-tab="url" aria-selected="false">Audio link</button>
+        <button type="button" role="tab" data-tab="file" aria-selected="false">Upload file</button>
+      </div>
+      <label class="f" for="sName">Name</label>
+      <input type="text" id="sName" maxlength="40" placeholder="e.g. Mariah Carey – All I Want for Christmas">
+      <div data-pane="youtube">
+        <label class="f" for="sYT">YouTube link <span class="hint">· add &amp;t=45 to start at 0:45</span></label>
+        <input type="url" id="sYT" placeholder="https://www.youtube.com/watch?v=…">
+      </div>
+      <div data-pane="url" hidden>
+        <label class="f" for="sURL">Direct link to an .mp3 / .ogg / .wav file</label>
+        <input type="url" id="sURL" placeholder="https://example.com/sleigh.mp3">
+      </div>
+      <div data-pane="file" hidden>
+        <label class="f" for="sFile">Audio file from your computer <span class="hint">· up to 20 MB</span></label>
+        <input type="file" id="sFile" accept="audio/*">
+      </div>
+      <div style="margin-top:12px;display:flex;justify-content:flex-end"><button class="btn green small" type="submit">Add sound</button></div>
+    </form>
+    <div class="yt" id="soundsYT" hidden></div>
+  </div>
+  <div class="dlg-foot">
+    <button type="button" class="btn ghost small left" id="testAlarm">🔔 Try a test alarm</button>
+    <button type="button" class="btn green small" data-close>Done</button>
+  </div>
+</dialog>
+
+<!-- Alarm -->
+<dialog id="alarmDlg" aria-labelledby="alarmHead">
+  <div class="alarm-top">
+    <div class="big" id="alarmEmoji">🔔</div>
+    <h3 id="alarmHead">Ho ho ho!</h3>
+    <p id="alarmTime"></p>
+  </div>
+  <div id="alarmName"></div>
+  <div class="dlg-body"><div class="yt" id="alarmYT" hidden></div></div>
+  <div class="dlg-foot" style="justify-content:center">
+    <button type="button" class="btn ghost small" id="alarmDismiss">Dismiss</button>
+    <button type="button" class="btn ghost small" id="alarmSnooze">Snooze 10 min</button>
+    <button type="button" class="btn green small" id="alarmDone">✓ Done it!</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   Helpers & state
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const today = () => ymd(new Date());
+const uid = () => Math.random().toString(36).slice(2, 10);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nowInit = new Date();
+const YEAR = nowInit.getMonth() === 0 ? nowInit.getFullYear() - 1 : nowInit.getFullYear();
+const DEC_START = `${YEAR}-12-01`, DEC_END = `${YEAR}-12-31`;
+const KEY = 'merry-little-habits-v1';
+const EMOJIS = ['⭐','💧','📖','💻','🧘','🏃','🍎','😴','✍️','🙏','💊','🧹','📵','🎁','🦌','🎄'];
+
+function defaults() {
+  return {
+    habits: [
+      { id: uid(), name: 'Drink 8 glasses of water', emoji: '💧', time: '09:00', start: DEC_START, end: DEC_END, sound: 'jingle' },
+      { id: uid(), name: 'Code for one hour', emoji: '💻', time: '19:00', start: DEC_START, end: DEC_END, sound: 'wewish' },
+      { id: uid(), name: 'Read 20 pages', emoji: '📖', time: '21:30', start: DEC_START, end: DEC_END, sound: 'silent' },
+    ],
+    done: {}, sounds: [], fired: {}, snooze: {}, volume: 0.7,
+  };
+}
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && Array.isArray(s.habits)) return Object.assign(defaults(), s);
+  } catch (e) {}
+  return defaults();
+}
+let state = load();
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { toast("Couldn't save — browser storage is full or blocked"); }
+}
+
+const isActive = (h, d) => d >= h.start && d <= h.end;
+const isDone = (h, d) => !!(state.done[h.id] && state.done[h.id][d]);
+function setDone(h, d, val) {
+  state.done[h.id] = state.done[h.id] || {};
+  if (val) state.done[h.id][d] = true; else delete state.done[h.id][d];
+  save();
+}
+function streak(h) {
+  const d = new Date();
+  if (!isDone(h, ymd(d))) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (isActive(h, ymd(d)) && isDone(h, ymd(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function fmtTime(t) {
+  if (!t) return '';
+  const [h, m] = t.split(':').map(Number);
+  return new Date(2000, 0, 1, h, m).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+}
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+/* =========================================================
+   Rendering
+   ========================================================= */
+function render() { renderHeader(); renderToday(); renderBoard(); }
+
+function renderHeader() {
+  const d = new Date();
+  const left = 25 - d.getDate();
+  const inDec = d.getMonth() === 11 && d.getFullYear() === YEAR;
+  $('#subtitle').textContent = `December ${YEAR} · your cozy habit tracker`;
+  $('#todayDate').textContent = d.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' });
+  const cd = $('#countdown');
+  if (inDec && left > 1) cd.innerHTML = `<b>${left}</b><span>sleeps until Christmas 🎅<br><small>Keep the streaks glowing.</small></span>`;
+  else if (inDec && left === 1) cd.innerHTML = `<b>1</b><span>sleep until Christmas! 🦌<br><small>It's Christmas Eve.</small></span>`;
+  else if (inDec && left === 0) cd.innerHTML = `<b>🎄</b><span>Merry Christmas!<br><small>Be gentle with yourself today.</small></span>`;
+  else if (inDec) cd.innerHTML = `<b>✨</b><span>The year is nearly wrapped.<br><small>Finish December strong.</small></span>`;
+  else cd.innerHTML = `<b>❄️</b><span>Your December board is ready.</span>`;
+}
+
+function renderToday() {
+  const t = today();
+  const list = state.habits.filter(h => isActive(h, t)).sort((a, b) => (a.time || '99').localeCompare(b.time || '99'));
+  const doneN = list.filter(h => isDone(h, t)).length;
+  $('#todayCount').textContent = list.length ? `${doneN} of ${list.length} done` : '';
+  $('#todayBar').style.width = list.length ? (doneN / list.length * 100) + '%' : '0';
+  const ul = $('#todayList');
+  if (!list.length) {
+    ul.innerHTML = `<li class="trow" style="color:var(--muted)">No habits for today. Add one with “＋ Add habit”.</li>`;
+  } else {
+    ul.innerHTML = list.map(h => {
+      const done = isDone(h, t), s = streak(h);
+      const snoozed = state.snooze[h.id];
+      return `<li class="trow ${done ? 'is-done' : ''}">
+        <button class="check" data-h="${h.id}" data-d="${t}" aria-pressed="${done}" aria-label="Mark ${esc(h.name)} ${done ? 'not done' : 'done'}">✓</button>
+        <div class="tinfo">
+          <button class="tname" data-edit="${h.id}" title="Edit">${esc(h.emoji || '⭐')} ${esc(h.name)}</button>
+          <div class="tmeta">
+            ${h.time ? `<span>⏰ ${fmtTime(h.time)}${snoozed ? ' · snoozed' : ''}</span>` : '<span>No reminder</span>'}
+            ${s ? `<span>🔥 ${s}-day streak</span>` : ''}
+          </div>
+        </div></li>`;
+    }).join('');
+  }
+  const cheer = $('#cheer');
+  if (list.length && doneN === list.length) { cheer.hidden = false; cheer.textContent = "All done for today. Santa's very proud of you 🎅✨"; }
+  else cheer.hidden = true;
+}
+
+function renderBoard() {
+  const t = today();
+  const days = Array.from({ length: 31 }, (_, i) => `${YEAR}-12-${pad(i + 1)}`);
+  let html = '<table class="board"><thead><tr><th class="hcol"></th>';
+  days.forEach((d, i) => {
+    const wd = 'SMTWTFS'[new Date(YEAR, 11, i + 1).getDay()];
+    html += `<th class="${d === t ? 'is-today' : ''}${i === 24 ? ' xmas' : ''}"><span class="wd">${i === 24 ? '🎄' : wd}</span><span class="dn">${i + 1}</span></th>`;
+  });
+  html += '<th class="pct"></th></tr></thead><tbody>';
+  if (!state.habits.length) html += `<tr><td colspan="33" class="empty">No habits yet. Add your first one ✨</td></tr>`;
+  state.habits.forEach(h => {
+    html += `<tr><th class="hcol"><button class="hname" data-edit="${h.id}" title="Edit or remove">${esc(h.emoji || '⭐')} ${esc(h.name)}</button></th>`;
+    let doneN = 0, elapsed = 0;
+    days.forEach(d => {
+      const active = isActive(h, d), done = isDone(h, d), future = d > t;
+      let cls = 'dot', dis = '';
+      if (!active) { cls += ' off'; dis = 'disabled'; }
+      else if (future) { cls += ' future'; dis = 'disabled'; }
+      else { elapsed++; if (done) { cls += ' done'; doneN++; } else if (d < t) cls += ' missed'; }
+      if (d === t) cls += ' today';
+      html += `<td class="${d === t ? 'is-today' : ''}"><button class="${cls}" ${dis} data-h="${h.id}" data-d="${d}" aria-label="${esc(h.name)}, December ${+d.slice(8)}${done ? ', done' : ''}">${done ? '✓' : ''}</button></td>`;
+    });
+    html += `<td class="pct">${elapsed ? Math.round(doneN / elapsed * 100) + '%' : '–'}</td></tr>`;
+  });
+  html += '</tbody></table>';
+  $('#board').innerHTML = html;
+  const tc = $('#board th.is-today');
+  if (tc && !renderBoard.scrolled) { renderBoard.scrolled = true; const w = $('#board'); w.scrollLeft = Math.max(0, tc.offsetLeft - w.clientWidth / 2); }
+}
+
+document.addEventListener('click', e => {
+  const tog = e.target.closest('[data-h][data-d]');
+  if (tog && !tog.disabled) {
+    const h = state.habits.find(x => x.id === tog.dataset.h);
+    if (h) {
+      const val = !isDone(h, tog.dataset.d);
+      setDone(h, tog.dataset.d, val);
+      if (val && tog.dataset.d === today()) { delete state.snooze[h.id]; save(); }
+      render();
+    }
+    return;
+  }
+  const ed = e.target.closest('[data-edit]');
+  if (ed) openEditor(ed.dataset.edit);
+  if (e.target.closest('[data-close]')) {
+    const dlg = e.target.closest('dialog'); if (dlg) dlg.close();
+  }
+});
+
+/* =========================================================
+   Audio engine — built-in Christmas sounds are synthesised,
+   so they work offline and need no files.
+   ========================================================= */
+let ctx;
+function ac() {
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') ctx.resume();
+  return ctx;
+}
+function noteFreq(n) {
+  const m = /^([A-G])(#|b)?(\d)$/.exec(n);
+  const semi = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0);
+  return 440 * Math.pow(2, ((+m[3] + 1) * 12 + semi - 69) / 12);
+}
+function bell(t, freq, dur, gain, out, partials = [[1, 1], [2, .32], [3, .1], [4.2, .05]]) {
+  partials.forEach(([mult, g]) => {
+    const o = ctx.createOscillator(), v = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = freq * mult;
+    v.gain.setValueAtTime(0.0001, t);
+    v.gain.linearRampToValueAtTime(gain * g, t + 0.008);
+    v.gain.exponentialRampToValueAtTime(0.0001, t + dur / (mult > 1 ? 1.6 : 1));
+    o.connect(v).connect(out); o.start(t); o.stop(t + dur + 0.1);
+  });
+}
+function melody(notes, beat) {
+  return (t, out) => {
+    let x = t;
+    for (const [n, b] of notes) {
+      if (n) bell(x, noteFreq(n), Math.max(0.7, b * beat * 1.8), 0.32, out);
+      x += b * beat;
+    }
+    return x - t;
+  };
+}
+let noiseBuf;
+function shake(t, amt, out) {
+  if (!noiseBuf) {
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.4, ctx.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const src = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), v = ctx.createGain();
+  src.buffer = noiseBuf; hp.type = 'highpass'; hp.frequency.value = 6500;
+  v.gain.setValueAtTime(0.0001, t); v.gain.linearRampToValueAtTime(0.22 * amt, t + 0.01); v.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+  src.connect(hp).connect(v).connect(out); src.start(t); src.stop(t + 0.4);
+  for (let i = 0; i < 3; i++) bell(t + Math.random() * 0.04, 2600 + Math.random() * 2600, 0.35, 0.05 * amt, out, [[1, 1]]);
+}
+const BUILTIN = {
+  jingle: { name: 'Jingle Bells · music box', play: melody([
+    ['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],
+    ['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['E5',1],['D5',1],['D5',1],['E5',1],['D5',2],['G5',2]], 0.27) },
+  wewish: { name: 'We Wish You a Merry Christmas', play: melody([
+    ['D5',1],['G5',1],['G5',.5],['A5',.5],['G5',.5],['F#5',.5],['E5',1],['E5',1],['E5',1],['A5',1],['A5',.5],['B5',.5],['A5',.5],['G5',.5],['F#5',1],['D5',1],
+    ['D5',1],['B5',1],['B5',.5],['C6',.5],['B5',.5],['A5',.5],['G5',1],['E5',1],['D5',.5],['D5',.5],['E5',1],['A5',1],['F#5',1],['G5',2]], 0.4) },
+  silent: { name: 'Silent Night', play: melody([
+    ['G5',1.5],['A5',.5],['G5',1],['E5',3],['G5',1.5],['A5',.5],['G5',1],['E5',3],['D6',2],['D6',1],['B5',3],['C6',2],['C6',1],['G5',3]], 0.5) },
+  sleigh: { name: 'Sleigh bells', play: (t, out) => {
+    for (let i = 0; i < 16; i++) shake(t + i * 0.24, i % 4 === 0 ? 1 : i % 2 ? 0.45 : 0.7, out);
+    return 16 * 0.24;
+  } },
+  chime: { name: 'Soft chimes', play: (t, out) => {
+    ['C6','E6','G6','A6','G6','E6','D6','C6'].forEach((n, i) => bell(t + i * 0.42, noteFreq(n), 2.4, 0.26, out));
+    return 8 * 0.42 + 0.6;
+  } },
+};
+
+function playSynth(def, loop) {
+  const c = ac();
+  const out = c.createGain(); out.gain.value = state.volume * 0.7; out.connect(c.destination);
+  let timer, stopped = false;
+  const run = () => { if (stopped) return; const len = def.play(c.currentTime + 0.05, out); if (loop) timer = setTimeout(run, (len + 1) * 1000); };
+  run();
+  return { stop() {
+    stopped = true; clearTimeout(timer);
+    const t = c.currentTime; out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(out.gain.value, t); out.gain.linearRampToValueAtTime(0, t + 0.15);
+    setTimeout(() => out.disconnect(), 400);
+  } };
+}
+
+/* ---- YouTube ---- */
+let ytPromise;
+function loadYT() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (ytPromise) return ytPromise;
+  ytPromise = new Promise((res, rej) => {
+    window.onYouTubeIframeAPIReady = () => res(window.YT);
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    s.onerror = () => { ytPromise = null; rej(new Error('yt')); };
+    document.head.appendChild(s);
+    setTimeout(() => rej(new Error('yt-timeout')), 12000);
+  });
+  return ytPromise;
+}
+function parseYouTube(link) {
+  const m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/|music\.youtube\.com\/watch\?(?:.*&)?v=)([\w-]{11})/.exec(link);
+  if (!m) return null;
+  let start = 0;
+  const tm = /[?&#](?:t|start)=([\dhms]+)/.exec(link);
+  if (tm) {
+    const v = tm[1];
+    if (/^\d+$/.test(v)) start = +v;
+    else { const p = /(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/.exec(v); start = (+p[1] || 0) * 3600 + (+p[2] || 0) * 60 + (+p[3] || 0); }
+  }
+  return { videoId: m[1], start };
+}
+async function playYT(s, slot, loop, token) {
+  const handle = { extra: null, player: null, stop() {
+    this.dead = true;
+    try { this.player && this.player.destroy(); } catch (e) {}
+    if (this.extra) this.extra.stop();
+    slot.innerHTML = ''; slot.hidden = true;
+  } };
+  try { await loadYT(); }
+  catch (e) {
+    toast("YouTube didn't load (offline?). Playing Jingle Bells instead.");
+    handle.extra = playSynth(BUILTIN.jingle, loop); return handle;
+  }
+  if (token !== playToken) return handle;
+  slot.hidden = false; slot.innerHTML = '<div></div>';
+  handle.player = new YT.Player(slot.firstChild, {
+    width: '100%', height: '100%', videoId: s.videoId,
+    playerVars: { autoplay: 1, start: s.start || 0, playsinline: 1, rel: 0 },
+    events: {
+      onReady: e => { if (handle.dead) return; e.target.unMute(); e.target.setVolume(Math.round(state.volume * 100)); e.target.playVideo(); },
+      onStateChange: e => { if (loop && e.data === YT.PlayerState.ENDED) { e.target.seekTo(s.start || 0); e.target.playVideo(); } },
+      onError: () => {
+        if (handle.dead || handle.extra) return;
+        toast("That video can't be played here (the owner blocks embedding). Playing Jingle Bells instead.");
+        handle.extra = playSynth(BUILTIN.jingle, loop);
+      },
+    },
+  });
+  return handle;
+}
+
+/* ---- Uploaded files live in IndexedDB (too big for localStorage) ---- */
+function idb() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('merry-little-habits-sounds', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('files');
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+async function idbDo(mode, fn) {
+  const db = await idb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction('files', mode); const st = tx.objectStore('files');
+    const req = fn(st); tx.oncomplete = () => res(req && req.result); tx.onerror = () => rej(tx.error);
+  });
+}
+const idbPut = (k, v) => idbDo('readwrite', st => st.put(v, k));
+const idbGet = k => idbDo('readonly', st => st.get(k));
+const idbDel = k => idbDo('readwrite', st => st.delete(k));
+
+/* ---- One player for everything ---- */
+let current = null, currentId = null, playToken = 0;
+function stopSound() {
+  playToken++;
+  if (current) { try { current.stop(); } catch (e) {} }
+  current = null; currentId = null; updatePlayButtons();
+}
+async function playSound(id, { loop = true, slot = $('#soundsYT') } = {}) {
+  stopSound();
+  const token = playToken; currentId = id; updatePlayButtons();
+  if (BUILTIN[id]) { current = playSynth(BUILTIN[id], loop); return; }
+  const s = state.sounds.find(x => x.id === id);
+  if (!s) { current = playSynth(BUILTIN.jingle, loop); return; }
+  if (s.type === 'youtube') {
+    const h = await playYT(s, slot, loop, token);
+    if (token !== playToken) h.stop(); else current = h;
+    return;
+  }
+  let src = s.src, blobUrl = null;
+  if (s.type === 'file') {
+    const blob = await idbGet(s.id).catch(() => null);
+    if (!blob) { toast('That uploaded sound is missing — playing Jingle Bells.'); current = playSynth(BUILTIN.jingle, loop); return; }
+    src = blobUrl = URL.createObjectURL(blob);
+  }
+  if (token !== playToken) { if (blobUrl) URL.revokeObjectURL(blobUrl); return; }
+  const a = new Audio(src); a.loop = loop; a.volume = state.volume;
+  const handle = { extra: null, stop() { a.pause(); a.src = ''; if (blobUrl) URL.revokeObjectURL(blobUrl); if (this.extra) this.extra.stop(); } };
+  current = handle;
+  a.play().catch(() => {
+    if (token !== playToken) return;
+    toast("Couldn't play that sound link — playing Jingle Bells instead.");
+    handle.extra = playSynth(BUILTIN.jingle, loop);
+  });
+  if (!loop) a.onended = () => { if (current === handle) { current = null; currentId = null; updatePlayButtons(); } };
+}
+
+/* =========================================================
+   Habit editor
+   ========================================================= */
+let editingId = null, chosenEmoji = '⭐';
+function soundOptions(selected) {
+  const b = Object.entries(BUILTIN).map(([id, s]) => `<option value="${id}" ${id === selected ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
+  const c = state.sounds.map(s => `<option value="${s.id}" ${s.id === selected ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
+  return `<optgroup label="Christmas sounds">${b}</optgroup>` + (c ? `<optgroup label="Your sounds">${c}</optgroup>` : '');
+}
+function renderEmojiChips() {
+  $('#emojiChips').innerHTML = EMOJIS.map(e => `<button type="button" data-emoji="${e}" aria-pressed="${e === chosenEmoji}">${e}</button>`).join('');
+}
+$('#emojiChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-emoji]'); if (!b) return;
+  chosenEmoji = b.dataset.emoji; renderEmojiChips();
+});
+function openEditor(id) {
+  editingId = id || null;
+  const t = today();
+  const firstDay = t >= DEC_START && t <= DEC_END ? t : DEC_START;
+  const h = id ? state.habits.find(x => x.id === id)
+               : { name: '', emoji: '⭐', time: '09:00', start: firstDay, end: DEC_END, sound: 'jingle' };
+  if (!h) return;
+  $('#habitTitle').textContent = id ? 'Edit habit' : 'New habit';
+  $('#hName').value = h.name;
+  chosenEmoji = h.emoji || '⭐'; renderEmojiChips();
+  for (const el of [$('#hStart'), $('#hEnd')]) { el.min = DEC_START; el.max = DEC_END; }
+  $('#hStart').value = h.start; $('#hEnd').value = h.end;
+  $('#hRemind').checked = !!h.time;
+  $('#hTime').value = h.time || '09:00';
+  $('#hSound').innerHTML = soundOptions(h.sound || 'jingle');
+  $('#remindBox').hidden = !h.time;
+  $('#hDelete').hidden = !id;
+  $('#habitDlg').showModal();
+  if (!id) $('#hName').focus();
+}
+$('#hRemind').addEventListener('change', e => { $('#remindBox').hidden = !e.target.checked; });
+$('#hPreview').addEventListener('click', () => {
+  const id = $('#hSound').value;
+  if (currentId === id) stopSound(); else playSound(id, { loop: false, slot: $('#editorYT') });
+});
+$('#hSound').addEventListener('change', () => { if (!activeAlarm) stopSound(); });
+$('#habitDlg').addEventListener('close', () => { if (!activeAlarm) stopSound(); });
+$('#habitForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#hName').value.trim();
+  if (!name) { $('#hName').focus(); return; }
+  let start = $('#hStart').value || DEC_START, end = $('#hEnd').value || DEC_END;
+  if (end < start) { toast('“Until” must be on or after “From”.'); return; }
+  const data = { name, emoji: chosenEmoji, start, end,
+    time: $('#hRemind').checked ? ($('#hTime').value || '09:00') : '',
+    sound: $('#hSound').value || 'jingle' };
+  if (editingId) {
+    const h = state.habits.find(x => x.id === editingId);
+    if (h.time !== data.time) { delete state.fired[h.id]; delete state.snooze[h.id]; }
+    Object.assign(h, data);
+    toast('Habit updated ✨');
+  } else {
+    state.habits.push({ id: uid(), ...data });
+    toast(data.time ? `Added! I'll remind you at ${fmtTime(data.time)} 🔔` : 'Habit added 🎁');
+  }
+  save(); render(); $('#habitDlg').close();
+});
+$('#hDelete').addEventListener('click', () => {
+  const h = state.habits.find(x => x.id === editingId); if (!h) return;
+  if (!confirm(`Remove “${h.name}” and its December history?`)) return;
+  state.habits = state.habits.filter(x => x.id !== h.id);
+  delete state.done[h.id]; delete state.fired[h.id]; delete state.snooze[h.id];
+  save(); render(); $('#habitDlg').close(); toast('Habit removed');
+});
+$('#addBtn').addEventListener('click', () => openEditor());
+
+/* =========================================================
+   Sounds dialog
+   ========================================================= */
+let addTab = 'youtube';
+function renderSounds() {
+  $('#vol').value = state.volume;
+  $('#builtinList').innerHTML = Object.entries(BUILTIN).map(([id, s]) =>
+    `<li><button class="ib" data-play="${id}" aria-label="Play ${esc(s.name)}">▶</button><span class="nm">${esc(s.name)}</span></li>`).join('');
+  $('#customList').innerHTML = state.sounds.length ? state.sounds.map(s =>
+    `<li><button class="ib" data-play="${s.id}" aria-label="Play ${esc(s.name)}">▶</button>
+      <span class="nm" title="${esc(s.name)}">${esc(s.name)}</span>
+      <span class="tag">${s.type === 'youtube' ? 'YouTube' : s.type === 'file' ? 'File' : 'Link'}</span>
+      <button class="ib" data-del="${s.id}" aria-label="Delete ${esc(s.name)}">🗑</button></li>`).join('')
+    : `<li style="color:var(--muted);font-size:.9rem">None yet. Add a YouTube song, an audio link or a file below.</li>`;
+  updatePlayButtons();
+}
+function updatePlayButtons() {
+  $$('[data-play]').forEach(b => { const on = b.dataset.play === currentId; b.classList.toggle('playing', on); b.textContent = on ? '■' : '▶'; });
+  const p = $('#hPreview'); if (p) { const on = currentId && currentId === $('#hSound').value && !activeAlarm; p.classList.toggle('playing', !!on); p.textContent = on ? '■' : '▶'; }
+}
+$('#soundsBtn').addEventListener('click', () => { renderSounds(); $('#soundsDlg').showModal(); });
+$('#soundsDlg').addEventListener('close', () => { if (!activeAlarm) stopSound(); });
+$('#soundsDlg').addEventListener('click', async e => {
+  const p = e.target.closest('[data-play]');
+  if (p) { if (currentId === p.dataset.play) stopSound(); else playSound(p.dataset.play, { loop: false, slot: $('#soundsYT') }); return; }
+  const d = e.target.closest('[data-del]');
+  if (d) {
+    const s = state.sounds.find(x => x.id === d.dataset.del); if (!s) return;
+    if (!confirm(`Delete the sound “${s.name}”? Habits using it will switch to Jingle Bells.`)) return;
+    if (currentId === s.id) stopSound();
+    state.sounds = state.sounds.filter(x => x.id !== s.id);
+    state.habits.forEach(h => { if (h.sound === s.id) h.sound = 'jingle'; });
+    if (s.type === 'file') idbDel(s.id).catch(() => {});
+    save(); renderSounds();
+  }
+});
+$('#vol').addEventListener('input', e => { state.volume = +e.target.value; save(); });
+$$('[data-tab]').forEach(b => b.addEventListener('click', () => {
+  addTab = b.dataset.tab;
+  $$('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === b));
+  $$('[data-pane]').forEach(p => p.hidden = p.dataset.pane !== addTab);
+}));
+$('#addSoundForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  let name = $('#sName').value.trim();
+  const id = uid();
+  if (addTab === 'youtube') {
+    const yt = parseYouTube($('#sYT').value.trim());
+    if (!yt) { toast('That doesn’t look like a YouTube video link.'); return; }
+    state.sounds.push({ id, name: name || 'YouTube sound', type: 'youtube', ...yt });
+    $('#sYT').value = '';
+  } else if (addTab === 'url') {
+    const u = $('#sURL').value.trim();
+    if (!/^https?:\/\//i.test(u)) { toast('Paste a link starting with http:// or https://'); return; }
+    state.sounds.push({ id, name: name || 'Audio link', type: 'url', src: u });
+    $('#sURL').value = '';
+  } else {
+    const f = $('#sFile').files[0];
+    if (!f) { toast('Choose an audio file first.'); return; }
+    if (f.size > 20 * 1024 * 1024) { toast('That file is over 20 MB — try a shorter clip.'); return; }
+    try { await idbPut(id, f); } catch (err) { toast("Couldn't store that file in the browser."); return; }
+    state.sounds.push({ id, name: name || f.name.replace(/\.[^.]+$/, ''), type: 'file' });
+    $('#sFile').value = '';
+  }
+  $('#sName').value = '';
+  save(); renderSounds(); toast('Sound added — pick it in any habit’s alarm 🎶');
+});
+$('#testAlarm').addEventListener('click', () => {
+  $('#soundsDlg').close();
+  const d = new Date();
+  const lastCustom = state.sounds[state.sounds.length - 1];
+  queueAlarm({ id: 'test', name: 'This is a test reminder', emoji: '🔔', time: `${pad(d.getHours())}:${pad(d.getMinutes())}`, sound: lastCustom ? lastCustom.id : 'jingle' });
+});
+
+/* =========================================================
+   Reminders & alarms
+   ========================================================= */
+let activeAlarm = null; const alarmQueue = []; let alarmAutoStop, titleBlink;
+const baseTitle = document.title;
+
+function queueAlarm(h) {
+  if ((activeAlarm && activeAlarm.id === h.id) || alarmQueue.some(x => x.id === h.id)) return;
+  alarmQueue.push(h);
+  if (!activeAlarm) nextAlarm();
+}
+function nextAlarm() {
+  const h = alarmQueue.shift();
+  if (!h) return;
+  activeAlarm = h;
+  for (const d of [$('#habitDlg'), $('#soundsDlg')]) if (d.open) d.close();
+  $('#alarmEmoji').textContent = h.emoji || '🔔';
+  $('#alarmHead').textContent = ['Ho ho ho!', 'Jingle jingle!', 'Reindeer reminder!', 'Santa says…'][Math.floor(Math.random() * 4)];
+  $('#alarmTime').textContent = `It's ${fmtTime(h.time)}. Time for your habit:`;
+  $('#alarmName').textContent = h.name;
+  $('#alarmSnooze').hidden = h.id === 'test';
+  $('#alarmDlg').showModal();
+  playSound(h.sound || 'jingle', { loop: true, slot: $('#alarmYT') });
+  clearTimeout(alarmAutoStop); alarmAutoStop = setTimeout(stopSound, 3 * 60 * 1000);
+  let on = false; clearInterval(titleBlink);
+  titleBlink = setInterval(() => { on = !on; document.title = on ? `🔔 ${h.name}` : baseTitle; }, 1000);
+  if ('Notification' in window && Notification.permission === 'granted') {
+    try {
+      const n = new Notification(`${h.emoji || '🎄'} ${h.name}`, { body: `It's ${fmtTime(h.time)}. Ho ho ho, time for your habit!`, tag: 'mlh-' + h.id, requireInteraction: true });
+      n.onclick = () => { window.focus(); n.close(); };
+      h._notif = n;
+    } catch (e) {}
+  }
+}
+function closeAlarm() {
+  const h = activeAlarm; if (!h) return;
+  if (h._notif) try { h._notif.close(); } catch (e) {}
+  activeAlarm = null;
+  stopSound(); clearTimeout(alarmAutoStop); clearInterval(titleBlink); document.title = baseTitle;
+  $('#alarmDlg').close();
+  render();
+  setTimeout(nextAlarm, 400);
+}
+$('#alarmDone').addEventListener('click', () => {
+  const h = activeAlarm;
+  if (h && h.id !== 'test') {
+    const real = state.habits.find(x => x.id === h.id);
+    if (real) { setDone(real, today(), true); delete state.snooze[real.id]; save(); }
+    toast('Wonderful! Another star on the tree ⭐');
+  }
+  closeAlarm();
+});
+$('#alarmSnooze').addEventListener('click', () => {
+  const h = activeAlarm;
+  if (h) { state.snooze[h.id] = Date.now() + 10 * 60 * 1000; save(); toast("Snoozed. I'll jingle again in 10 minutes 💤"); }
+  closeAlarm();
+});
+$('#alarmDismiss').addEventListener('click', closeAlarm);
+$('#alarmDlg').addEventListener('cancel', e => { e.preventDefault(); closeAlarm(); });
+
+const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+let lastDay = today();
+function checkReminders() {
+  const d = new Date(), day = ymd(d), mins = d.getHours() * 60 + d.getMinutes();
+  if (day !== lastDay) { lastDay = day; state.snooze = {}; save(); render(); }
+  for (const h of state.habits) {
+    if (!h.time || !isActive(h, day) || isDone(h, day)) continue;
+    const sn = state.snooze[h.id];
+    if (sn) { if (Date.now() >= sn) { delete state.snooze[h.id]; save(); queueAlarm(h); } continue; }
+    if (state.fired[h.id] === day) continue;
+    const tm = toMin(h.time);
+    // fire at the set time, or within the hour after it if the page was opened late
+    if (mins >= tm && mins < tm + 60) { state.fired[h.id] = day; save(); queueAlarm(h); }
+  }
+}
+setInterval(checkReminders, 10000);
+
+/* ---- permission / audio unlock ---- */
+function hasGesture() { return navigator.userActivation ? navigator.userActivation.hasBeenActive : !!ctx; }
+function updatePill() {
+  const p = $('#alarmPill');
+  const perm = 'Notification' in window ? Notification.permission : 'unsupported';
+  if (hasGesture() && perm === 'granted') { p.textContent = '🔔 Reminders on'; p.classList.add('on'); }
+  else if (hasGesture() && perm === 'denied') { p.textContent = '🔔 Sound alarms on'; p.classList.add('on'); }
+  else { p.textContent = '🔕 Turn on reminders'; p.classList.remove('on'); }
+}
+$('#alarmPill').addEventListener('click', async () => {
+  ac();
+  if ('Notification' in window && Notification.permission === 'default') {
+    try { await Notification.requestPermission(); } catch (e) {}
+  }
+  if ('Notification' in window && Notification.permission === 'denied')
+    toast('Pop-up notifications are blocked in your browser settings. In-page alarms with sound still work.');
+  else toast('Reminders are on. Keep this tab open (it can stay in the background) 🎄');
+  playSound('chime', { loop: false });
+  updatePill();
+});
+['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => { ac(); updatePill(); }, { once: true }));
+
+/* =========================================================
+   Scenery: stars + snow
+   ========================================================= */
+(function stars() {
+  const box = $('#stars'); let h = '';
+  for (let i = 0; i < 40; i++) h += `<span style="left:${Math.random() * 100}%;top:${Math.random() * 75}%;animation-delay:${(Math.random() * 4).toFixed(2)}s;opacity:${(.25 + Math.random() * .6).toFixed(2)}"></span>`;
+  box.innerHTML = h;
+})();
+(function snow() {
+  const cv = $('#snow');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cv.remove(); return; }
+  const g = cv.getContext('2d'); let W, H, dpr;
+  function size() { dpr = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; g.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener('resize', size);
+  const N = Math.min(120, Math.round(innerWidth / 11));
+  const flakes = Array.from({ length: N }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .6, s: Math.random() * .5 + .3, p: Math.random() * 6.28, a: Math.random() * .5 + .35 }));
+  (function tick() {
+    g.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      f.y += f.s; f.p += .012; f.x += Math.sin(f.p) * .35;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      g.globalAlpha = f.a; g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.28); g.fillStyle = '#fff'; g.fill();
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+
+/* ---- go ---- */
+render(); updatePill(); checkReminders();
+setInterval(() => { renderHeader(); }, 60000);
+if (location.protocol === 'file:') setTimeout(() => toast('Tip: open with “Start Habit Tracker.bat” so notifications and YouTube sounds work.'), 800);
+</script>
+</body>
+</html>
